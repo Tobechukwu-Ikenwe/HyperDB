@@ -169,6 +169,9 @@ if(HYPERDB_BUILD_TESTS)
         add_test(NAME hyperdb_bridge_tests
             COMMAND ${CMAKE_COMMAND} -E env HYPERDB_BRIDGE_BIN=$<TARGET_FILE:hyperdb_bridge>
                     ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/integration/bridge_tests.py)
+        add_test(NAME hyperdb_natural_query_tests
+            COMMAND ${Python3_EXECUTABLE}
+                    ${CMAKE_CURRENT_SOURCE_DIR}/tests/integration/natural_query_tests.py)
     endif()
 
     if(UNIX AND Python3_Interpreter_FOUND)
@@ -182,6 +185,9 @@ if(HYPERDB_BUILD_TESTS)
 
     if(TEST hyperdb_bridge_tests)
         set_tests_properties(hyperdb_bridge_tests PROPERTIES LABELS "integration")
+    endif()
+    if(TEST hyperdb_natural_query_tests)
+        set_tests_properties(hyperdb_natural_query_tests PROPERTIES LABELS "integration")
     endif()
     if(TEST hyperdb_cli_concurrency_tests)
         set_tests_properties(hyperdb_cli_concurrency_tests PROPERTIES LABELS "regression;concurrency")

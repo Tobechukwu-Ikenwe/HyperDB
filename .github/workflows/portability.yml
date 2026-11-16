@@ -26,7 +26,7 @@ jobs:
         run: |
           cmake --build --preset single-threaded --parallel 4
           ctest --test-dir build/single-threaded --show-only=json-v1 > build/single-threaded/ctest-inventory.json
-          python3 tools/verify_test_registration.py build/single-threaded/ctest-inventory.json hyperdb_bridge_tests hyperdb_cli_concurrency_tests hyperdb_sqlite_conformance_tests
+          python3 tools/verify_test_registration.py build/single-threaded/ctest-inventory.json hyperdb_bridge_tests hyperdb_natural_query_tests hyperdb_cli_concurrency_tests hyperdb_sqlite_conformance_tests
           ctest --preset single-threaded --output-on-failure
       - name: Verify core has no mutex lock symbols
         run: |
@@ -51,7 +51,7 @@ jobs:
         run: |
           ctest --test-dir build/core-only --show-only=json-v1 > build/core-only/ctest-inventory.json
           python3 tools/verify_test_registration.py build/core-only/ctest-inventory.json hyperdb_c_api_tests hyperdb_device_storage_tests
-          ctest --test-dir build/core-only --output-on-failure -R 'hyperdb_(c_api|device_storage)_tests'
+          ctest --test-dir build/core-only --output-on-failure -R 'hyperdb_(c_api|device_storage|natural_query)_tests'
 
   embedded-linux-cross-compile:
     name: AArch64 embedded-Linux core cross-compilation

@@ -1,6 +1,14 @@
 # Portable HyperDB implementation progress
 
-Updated: 2026-11-01. Source of truth for the portability program. Existing M0–M6 engineering status remains in [STATUS.md](../../STATUS.md). A stage is complete only after its stated acceptance checks pass.
+Updated: 2026-11-15. Source of truth for the portability program. Existing M0–M6 engineering status remains in [STATUS.md](../../STATUS.md). A stage is complete only after its stated acceptance checks pass.
+
+The Streamlit Text-to-SQL demo now accepts an application-provided SQLite file
+path, introspects schema, generates SQL from natural language, and runs against
+the complete file in read-only mode by default. The older C++ bridge remains an
+optional small-table execution path, not a file-backed C++ connection. See
+[ADR 0018](../decisions/0018-natural-language-sqlite-files.md). The helper's
+four integration tests pass locally; full CTest and live model/UI validation
+are pending.
 
 | Stage | State | Evidence | Remaining acceptance work |
 | --- | --- | --- | --- |

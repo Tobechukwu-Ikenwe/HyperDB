@@ -26,6 +26,6 @@ jobs:
       - name: Verify required test registrations
         run: |
           ctest --test-dir build/debug --show-only=json-v1 > build/debug/ctest-inventory.json
-          python3 tools/verify_test_registration.py build/debug/ctest-inventory.json hyperdb_c_api_tests hyperdb_persistence_tests hyperdb_statement_tests hyperdb_bridge_tests hyperdb_file_system_tests hyperdb_page_format_tests hyperdb_disk_manager_tests hyperdb_device_storage_tests hyperdb_buffer_pool_tests hyperdb_cli_concurrency_tests
+          python3 tools/verify_test_registration.py build/debug/ctest-inventory.json hyperdb_c_api_tests hyperdb_persistence_tests hyperdb_statement_tests hyperdb_bridge_tests hyperdb_natural_query_tests hyperdb_file_system_tests hyperdb_page_format_tests hyperdb_disk_manager_tests hyperdb_device_storage_tests hyperdb_buffer_pool_tests hyperdb_cli_concurrency_tests
       - name: Run integration, storage, and concurrency tests
         run: ctest --preset debug --output-on-failure -L 'integration|storage|concurrency'

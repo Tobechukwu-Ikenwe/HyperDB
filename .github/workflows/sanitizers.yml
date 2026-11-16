@@ -31,6 +31,6 @@ jobs:
       - name: Verify Python-backed tests registered
         run: |
           ctest --test-dir build/${{ matrix.preset }} --show-only=json-v1 > build/${{ matrix.preset }}/ctest-inventory.json
-          python3 tools/verify_test_registration.py build/${{ matrix.preset }}/ctest-inventory.json hyperdb_bridge_tests hyperdb_cli_concurrency_tests hyperdb_sqlite_conformance_tests
+          python3 tools/verify_test_registration.py build/${{ matrix.preset }}/ctest-inventory.json hyperdb_bridge_tests hyperdb_natural_query_tests hyperdb_cli_concurrency_tests hyperdb_sqlite_conformance_tests
       - name: Run full test suite
         run: ctest --preset ${{ matrix.preset }} --output-on-failure

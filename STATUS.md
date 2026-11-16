@@ -1,6 +1,21 @@
 # HyperDB status
 
-Updated: 2026-11-01. Baseline commit: `367d3e8`. Foundation and file I/O boundary: `19c998a`.
+Updated: 2026-11-15. Baseline commit: `367d3e8`. Foundation and file I/O boundary: `19c998a`.
+
+Natural-language file connection update (2026-11-15): changed the Streamlit
+Text-to-SQL app from a hardcoded Spider database picker to an application-owned
+SQLite path field. It introspects tables/views, sends schema and question to
+the local model, then generates and runs SQL from one Ask action; SQL is tucked
+under a disclosure. The default backend opens the source file read-only and
+executes against the complete SQLite database with a query timeout and a
+100-row display cap. The alternate HyperDB C++ bridge remains explicitly
+limited to two tables and 10,000 rows per table. Added read-only/schema/result
+tests for a 10,005-row fixture and ADR 0018. Debug CTest passes 23/23 and
+helper tests pass 4/4. Streamlit AppTest loaded the local checkpoint and
+completed one query, but the generated SQL was syntactically valid and
+semantically wrong for the question; model accuracy remains an open blocker
+for trustworthy answers. This is an app-level SQLite connector, not a
+file-backed C/C++ API or native C++ page-store integration.
 
 Testing and benchmark framework update (2026-11-11): all C++ test executables
 now register GoogleTest cases through CTest discovery; test expectations remain

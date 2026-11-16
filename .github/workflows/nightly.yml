@@ -24,7 +24,7 @@ jobs:
       - name: Verify full test registration
         run: |
           ctest --test-dir build/release --show-only=json-v1 > build/release/ctest-inventory.json
-          python3 tools/verify_test_registration.py build/release/ctest-inventory.json hyperdb_bridge_tests hyperdb_cli_concurrency_tests hyperdb_sqlite_conformance_tests
+          python3 tools/verify_test_registration.py build/release/ctest-inventory.json hyperdb_bridge_tests hyperdb_natural_query_tests hyperdb_cli_concurrency_tests hyperdb_sqlite_conformance_tests
       - name: Run complete Release suite
         run: ctest --preset release --output-on-failure
       - name: Repeat storage fault and concurrency coverage

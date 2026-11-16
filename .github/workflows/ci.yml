@@ -37,7 +37,7 @@ jobs:
       - name: Verify integration and regression tests registered
         run: |
           ctest --test-dir build/debug --show-only=json-v1 > build/debug/ctest-inventory.json
-          python3 tools/verify_test_registration.py build/debug/ctest-inventory.json hyperdb_bridge_tests hyperdb_cli_concurrency_tests hyperdb_sqlite_conformance_tests
+          python3 tools/verify_test_registration.py build/debug/ctest-inventory.json hyperdb_bridge_tests hyperdb_natural_query_tests hyperdb_cli_concurrency_tests hyperdb_sqlite_conformance_tests
       - name: Run unit and SQL regression tests
         run: ctest --preset debug --output-on-failure -L 'unit|regression'
 
